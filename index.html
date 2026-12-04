@@ -52,7 +52,6 @@
     .watch-actions{display:flex;gap:8px;flex-wrap:wrap}
     .watch.instagram{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:white}
     .watch.facebook{background:#1877f2;color:white}
-    .watch.youtube{background:#ff0000;color:white}
     .section-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 15px}
     .section-head h2{font-size:21px;margin:0}
     .section-head p{margin:5px 0 0;color:var(--muted);font-size:11px}
@@ -117,9 +116,9 @@
       <div class="hero-copy">
         <span class="live"><i></i> يشاهَد الآن</span>
         <h1>كل الإثارة في مكان واحد</h1>
-        <p>استكشف ألعابًا، وأبرز اللحظات الرياضية، وحوارات بودكاست جديدة على منصاتك المفضلة.</p>
+        <p>استكشف ألعابًا، وأبرز اللحظات الرياضية، وحوارات بودكاست جديدة من قنوات يوتيوب الرسمية.</p>
         <div class="watch-actions">
-          <button class="watch youtube" id="watchFeatured">شاهد على يوتيوب</button>
+          <button class="watch" id="watchFeatured">شاهد على يوتيوب</button>
           <button class="watch instagram" id="watchInstagram">شاهد على إنستجرام</button>
           <button class="watch facebook" id="watchFacebook">شاهد على فيسبوك</button>
         </div>
@@ -187,10 +186,7 @@
     let expanded=false;
     function youtubeSearch(query){window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(query),"_blank","noopener,noreferrer")}
     function instagramSearch(query){window.open("https://www.instagram.com/explore/search/keyword/?q="+encodeURIComponent(query),"_blank","noopener,noreferrer")}
-    function facebookSearch(query){
-      const url="https://www.facebook.com/search/videos/?q="+encodeURIComponent(query);
-      window.location.href=url;
-    }
+    function facebookSearch(query){window.open("https://www.facebook.com/search/videos/?q="+encodeURIComponent(query),"_blank","noopener,noreferrer")}
     function googleSearch(query){window.open("https://www.google.com/search?q="+encodeURIComponent(query),"_blank","noopener,noreferrer")}
     function buildGoogleQuery(){
       const typeLabels={
@@ -235,11 +231,11 @@
         const localCards=base.length?base.map((v,i)=>`
           <button class="card" onclick="youtubeSearch('${v.query.replace(/'/g,"&#39;")}')"><div class="thumb" style="--thumb:url('${v.thumb}')"><span class="category">${v.category}</span><span class="duration">${v.duration}</span></div><div class="card-body"><div class="channel-avatar" style="--a1:${i%2?'#7d63ff':'#ff8a00'};--a2:${i%2?'#43a0ff':'#ff3d71'}">${v.channel.charAt(0)}</div><div><h3>${v.title}</h3><p>${v.channel} · شاهد الآن</p></div></div></button>`).join(""):"";
         document.getElementById("cards").innerHTML=`
-          <button class="card" type="button" onclick="youtubeSearch(buildGoogleQuery())">
-            <div class="thumb" style="--thumb:linear-gradient(135deg,#ff0000,#cc0000)"><span class="category">YouTube</span><span class="duration">كل النتائج</span></div>
-            <div class="card-body"><div class="channel-avatar" style="--a1:#ff0000;--a2:#cc0000">Y</div><div><h3>ابحث في YouTube عن «${escapeText(document.getElementById("search").value)}»</h3><p>نتائج المحتوى حسب بحثك</p></div></div>
+          <button class="card" type="button" onclick="googleSearch(buildGoogleQuery())">
+            <div class="thumb" style="--thumb:linear-gradient(135deg,#4285f4,#174ea6)"><span class="category">Google</span><span class="duration">كل النتائج</span></div>
+            <div class="card-body"><div class="channel-avatar" style="--a1:#4285f4;--a2:#174ea6">G</div><div><h3>ابحث في Google عن «${escapeText(document.getElementById("search").value)}»</h3><p>أفلام ومسلسلات حسب النوع والفترة المختارة</p></div></div>
           </button>${localCards}`;
-        document.getElementById("sectionTitle").textContent="بحث YouTube والاقتراحات";
+        document.getElementById("sectionTitle").textContent="بحث Google والاقتراحات";
       }else{
         document.getElementById("cards").innerHTML=base.length?base.map((v,i)=>`
           <button class="card" onclick="youtubeSearch('${v.query.replace(/'/g,"&#39;")}')"><div class="thumb" style="--thumb:url('${v.thumb}')"><span class="category">${v.category}</span><span class="duration">${v.duration}</span></div><div class="card-body"><div class="channel-avatar" style="--a1:${i%2?'#7d63ff':'#ff8a00'};--a2:${i%2?'#43a0ff':'#ff3d71'}">${v.channel.charAt(0)}</div><div><h3>${v.title}</h3><p>${v.channel} · شاهد الآن</p></div></div></button>`).join(""):`<div class="empty">لا توجد نتائج</div>`;
@@ -252,7 +248,7 @@
     document.getElementById("search").addEventListener("keydown",e=>{
       if(e.key==="Enter"){
         e.preventDefault();
-        if(e.target.value.trim())youtubeSearch(buildGoogleQuery());
+        if(e.target.value.trim())googleSearch(buildGoogleQuery());
       }
     });
     document.getElementById("viewAll").addEventListener("click",()=>{expanded=!expanded;render();document.getElementById("viewAll").textContent=expanded?"عرض أقل":"عرض الكل"});
