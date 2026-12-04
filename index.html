@@ -7,7 +7,7 @@
 <meta name="google-site-verification" content="vnkMjnZytBFm09OjXsO1NYJ1ysTH65ooPQE_u7CAcxs" />
 </head>
   <body>
-    <script>
+  <script>
   atOptions = {
     'key' : '329ab90ba6041ff9c6d13b5249061a08',
     'format' : 'iframe',
@@ -48,10 +48,12 @@
     .live i{width:7px;height:7px;border-radius:50%;background:white}
     .hero h1{font-size:42px;line-height:1.45;margin:18px 0 8px}
     .hero p{color:#c4c5c8;font-size:13px;line-height:2;margin:0 0 22px}
-    .watch-actions{display:flex;flex-wrap:wrap;gap:10px}
-    .watch{display:inline-flex;align-items:center;border:0;border-radius:9px;background:white;color:#111;height:48px;padding:0 20px;font-weight:800;text-decoration:none}
-    .instagram-watch{background:linear-gradient(110deg,#833ab4,#fd1d1d,#fcb045);color:white}
-    .facebook-watch{background:#1877f2;color:white}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .watch{border:0;border-radius:9px;background:white;color:#111;height:48px;padding:0 20px;font-weight:800}
+    .watch.tiktok{background:#111;color:white;border:1px solid #3a3d45}
+    .watch.tiktok:hover{background:#ff4d35;border-color:#ff4d35}
+    .watch.instagram{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:white}
+    .watch.facebook{background:#1877f2;color:white}
     .section-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 15px}
     .section-head h2{font-size:21px;margin:0}
     .section-head p{margin:5px 0 0;color:var(--muted);font-size:11px}
@@ -117,10 +119,11 @@
         <span class="live"><i></i> يشاهَد الآن</span>
         <h1>كل الإثارة في مكان واحد</h1>
         <p>استكشف ألعابًا، وأبرز اللحظات الرياضية، وحوارات بودكاست جديدة من قنوات يوتيوب الرسمية.</p>
-        <div class="watch-actions">
+        <div class="hero-actions">
           <button class="watch" id="watchFeatured">شاهد على يوتيوب</button>
-          <a class="watch instagram-watch" href="https://www.instagram.com/reels/" target="_blank" rel="noopener noreferrer">شاهد على إنستجرام</a>
-          <a class="watch facebook-watch" href="https://www.facebook.com/watch/" target="_blank" rel="noopener noreferrer">شاهد على فيسبوك</a>
+          <button class="watch tiktok" id="watchTikTok">شاهد على تيك توك</button>
+          <button class="watch instagram" id="watchInstagram">شاهد على إنستجرام</button>
+          <button class="watch facebook" id="watchFacebook">شاهد على فيسبوك</button>
         </div>
       </div>
     </section>
@@ -185,6 +188,9 @@
     let category="الكل";
     let expanded=false;
     function youtubeSearch(query){window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(query),"_blank","noopener,noreferrer")}
+    function tiktokSearch(query){window.open("https://www.tiktok.com/search?q="+encodeURIComponent(query),"_blank","noopener,noreferrer")}
+    function instagramSearch(query){window.open("https://www.instagram.com/explore/search/keyword/?q="+encodeURIComponent(query),"_blank","noopener,noreferrer")}
+    function facebookSearch(query){window.open("https://www.facebook.com/search/videos/?q="+encodeURIComponent(query),"_blank","noopener,noreferrer")}
     function googleSearch(query){window.open("https://www.google.com/search?q="+encodeURIComponent(query),"_blank","noopener,noreferrer")}
     function buildGoogleQuery(){
       const typeLabels={
@@ -252,6 +258,9 @@
     document.getElementById("viewAll").addEventListener("click",()=>{expanded=!expanded;render();document.getElementById("viewAll").textContent=expanded?"عرض أقل":"عرض الكل"});
     document.getElementById("focusSearch").addEventListener("click",()=>document.getElementById("search").focus());
     document.getElementById("watchFeatured").addEventListener("click",()=>youtubeSearch("GTA 5 gameplay official"));
+    document.getElementById("watchTikTok").addEventListener("click",()=>tiktokSearch("GTA 5"));
+    document.getElementById("watchInstagram").addEventListener("click",()=>instagramSearch("GTA 5"));
+    document.getElementById("watchFacebook").addEventListener("click",()=>facebookSearch("GTA 5"));
     document.getElementById("filterBtn").addEventListener("click",()=>document.getElementById("chips").scrollIntoView({behavior:"smooth"}));
     document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{
       document.querySelectorAll("[data-nav]").forEach(x=>x.classList.remove("active"));b.classList.add("active");
@@ -260,4 +269,3 @@
     }));
   </script>
 </body>
-
